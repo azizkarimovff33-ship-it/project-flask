@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="lamp-container">
+    <form method="post">
+        {% if not light_on %}
+            <label class="switch">
+                <input type="checkbox" id="toggle-light" name="lamp">
+                <span class="slider"></span>
+            </label>
+            <div class="lamp">
+                <div class="bulb"></div>
+            </div>
+            <div class="light-beam"></div>
+        {% else %}
+            <div class="lamp">
+                <div class="bulb"></div>
+            </div>
+            <div class="light-beam"></div>
+        {% endif %}
+    </form>
+</div>
+
+<div class="menu">
+    <a href="/bmi">ИМТ</a>
+    <a href="/convert">Конвертер</a>
+</div>
+{% endblock %}

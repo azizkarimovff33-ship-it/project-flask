@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}ИМТ{% endblock %}
+
+{% block content %}
+<div class="page">
+    <h1>Калькулятор ИМТ</h1>
+    <form method="post">
+        <input type="text" name="weight" placeholder="Вес (кг)" required>
+        <input type="text" name="height" placeholder="Рост (см)" required>
+        <button type="submit">Рассчитать</button>
+    </form>
+    {% if result %}
+        <div class="result">{{ result }}</div>
+    {% endif %}
+    <a href="/" class="back">На главную</a>
+</div>
+{% endblock %}

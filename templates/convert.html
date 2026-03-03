@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Конвертер{% endblock %}
+
+{% block content %}
+<div class="page">
+    <h1>Конвертер системы счисления</h1>
+    <form method="post">
+        <input type="text" name="number" placeholder="Число" required>
+        <select name="system">
+            <option value="bin">Бинарная</option>
+            <option value="oct">Восьмеричная</option>
+            <option value="hex">Шестнадцатеричная</option>
+        </select>
+        <button type="submit">Конвертировать</button>
+    </form>
+    {% if result %}
+        <div class="result">{{ result }}</div>
+    {% endif %}
+    <a href="/" class="back">На главную</a>
+</div>
+{% endblock %}
